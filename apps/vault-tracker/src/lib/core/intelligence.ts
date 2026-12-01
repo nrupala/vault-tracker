@@ -11,6 +11,7 @@ export interface Recommendation {
   priority: 'low' | 'medium' | 'high';
 }
 
+/** Derive rule-based recommendations from decrypted items: want-heavy spending, overdue-task overload, low habit values, combined task/finance load, and a maintenance note for vaults over 100 items. Pure function of the items passed in. */
 export function deriveRecommendations(items: DecryptedItem[]): Recommendation[] {
   const recommendations: Recommendation[] = [];
 

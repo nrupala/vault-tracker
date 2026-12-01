@@ -25,6 +25,7 @@ export interface VaultState {
 
 const VaultContext = createContext<VaultState | undefined>(undefined);
 
+/** Vault context provider (@vault/core): holds the vault list, the active vault and its derived key, and the create, unlock, lock and delete flows the host app consumes through useVault. */
 export function VaultProvider({ children }: { children: ReactNode }) {
   const [activeVault, setActiveVault] = useState<Vault | null>(null);
   const [encryptionKey, setEncryptionKey] = useState<CryptoKey | null>(null);
@@ -121,6 +122,7 @@ export function VaultProvider({ children }: { children: ReactNode }) {
   return React.createElement(VaultContext.Provider, { value: contextValue }, children);
 }
 
+/** Return the vault context; throws when used outside a VaultProvider. */
 export function useVault() {
   const context = useContext(VaultContext);
   if (context === undefined) {

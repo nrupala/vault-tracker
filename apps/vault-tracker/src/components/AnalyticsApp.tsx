@@ -6,6 +6,7 @@ import { useItems, type DecryptedItem, deriveRecommendations, type Recommendatio
 import { BarChart3, TrendingUp, CheckCircle2, Flame, Award, Zap, Shield, Lightbulb, ArrowUpRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 
+/** Analytics screen for a vault: computes task completion, habit totals and average/maximum values, priority mix, ledger income and spending totals with needs-vs-wants split and category spike flags from decrypted items, and renders the derived recommendations. */
 export function AnalyticsApp({ vaultId, encryptionKey }: { vaultId: string, encryptionKey: CryptoKey }) {
   const { items } = useItems(vaultId, encryptionKey);
 

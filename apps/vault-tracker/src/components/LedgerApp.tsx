@@ -26,6 +26,7 @@ const CURATED_CATEGORIES = [
   'Housing', 'Insurance', 'Health', 'Entertainment', 'Subscriptions', 'General'
 ];
 
+/** Ledger screen for a vault: lists income and expense entries with search, and creates entries with amount, debit/credit type, category, need/want classification and notes. */
 export function LedgerApp({ vaultId, encryptionKey }: LedgerAppProps) {
   const { items, createItem, exportData } = useItems(vaultId, encryptionKey);
 

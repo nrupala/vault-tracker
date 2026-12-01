@@ -32,6 +32,7 @@ export function toArrayBuffer(value: BytesLike): ArrayBuffer {
   return out;
 }
 
+/** Encode bytes as base64 text in 32 KB chunks, so large payloads stay within call-stack limits when spread into fromCharCode. */
 export function bytesToBase64(bytes: Uint8Array): string {
   let binary = '';
   const chunk = 0x8000;
@@ -41,6 +42,7 @@ export function bytesToBase64(bytes: Uint8Array): string {
   return btoa(binary);
 }
 
+/** Decode base64 text into a byte array. */
 export function base64ToBytes(b64: string): Uint8Array {
   const binary = atob(b64);
   const bytes = new Uint8Array(binary.length);
@@ -59,6 +61,7 @@ export function blobToBytes(value: unknown): Uint8Array | undefined {
   return undefined;
 }
 
+/** Encode a binary value as base64 text for a SQLite row. */
 function encBin(value: BytesLike): string {
   return bytesToBase64(toBytes(value));
 }
@@ -70,6 +73,7 @@ function encBin(value: BytesLike): string {
 
 const BIN_MARKER = '__vt_bin';
 
+/** Serialize a value as JSON, replacing binary values with a marked base64 object so nested binary fields survive the text round trip. */
 export function encodeBinaryJson(value: unknown): string {
   return JSON.stringify(value, (_key, v: unknown) => {
     if (v instanceof Uint8Array || v instanceof ArrayBuffer || ArrayBuffer.isView(v)) {
@@ -79,6 +83,7 @@ export function encodeBinaryJson(value: unknown): string {
   });
 }
 
+/** Parse JSON written by encodeBinaryJson, restoring marked base64 objects back into byte arrays. */
 export function decodeBinaryJson(text: string): unknown {
   return JSON.parse(text, (_key, v: unknown) => {
     if (
@@ -93,6 +98,7 @@ export function decodeBinaryJson(text: string): unknown {
   });
 }
 
+/** Decode a required binary column back into bytes; throws when the value cannot be decoded. */
 function decBin(value: unknown, field: string): Uint8Array {
   const bytes = blobToBytes(value);
   if (!bytes) throw new Error(`Storage codec: missing binary field ${field}`);
@@ -103,6 +109,7 @@ function decBin(value: unknown, field: string): Uint8Array {
 // Row mapping
 // ---------------------------------------------------------------------------
 
+/** Map a vault record to its SQLite row, base64-encoding every binary field. */
 export function vaultToRow(v: Vault): SqlRow {
   return {
     id: v.id,
@@ -114,6 +121,7 @@ export function vaultToRow(v: Vault): SqlRow {
   };
 }
 
+/** Map a SQLite row back to a vault record, decoding binary fields and restoring only the optional DEK and recovery fields that are present. */
 export function rowToVault(row: SqlRow): Vault {
   return {
     id: String(row.id),
@@ -125,6 +133,7 @@ export function rowToVault(row: SqlRow): Vault {
   };
 }
 
+/** Map an encrypted item to its SQLite row: binary payload and nonce as base64, tags (and history, where the model has it) as JSON text, and the flagged flag as 1 or 0. */
 export function itemToRow(item: EncryptedItem): SqlRow {
   return {
     id: item.id,
@@ -141,6 +150,7 @@ export function itemToRow(item: EncryptedItem): SqlRow {
   };
 }
 
+/** Map a SQLite row back to an encrypted item, decoding payload and nonce, parsing tags with an empty-list fallback, and restoring history where the row carries it. */
 export function rowToItem(row: SqlRow): EncryptedItem {
   let tags: string[] = [];
   try {
@@ -172,6 +182,7 @@ export function rowToItem(row: SqlRow): EncryptedItem {
 // fields, so "byte-identical" is proven without ever attempting a password.
 // ---------------------------------------------------------------------------
 
+/** Hash length-prefixed byte parts with SHA-256 and return the digest as lowercase hex text. */
 async function sha256Hex(parts: Uint8Array[]): Promise<string> {
   let total = 0;
   for (const p of parts) total += 4 + p.length;

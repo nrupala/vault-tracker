@@ -27,6 +27,7 @@ export interface EncryptedBackupFile {
   meta: { vaultName?: string; itemCount: number; exportedAt: string };
 }
 
+/** Encode bytes as base64 text, one char code per byte. */
 function toBase64(buf: ArrayBuffer | Uint8Array): string {
   const bytes = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
   let bin = '';
@@ -34,6 +35,7 @@ function toBase64(buf: ArrayBuffer | Uint8Array): string {
   return btoa(bin);
 }
 
+/** Decode base64 text back into a byte array. */
 function fromBase64(b64: string): Uint8Array {
   const bin = atob(b64);
   const bytes = new Uint8Array(bin.length);

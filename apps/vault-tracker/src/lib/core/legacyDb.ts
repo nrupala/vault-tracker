@@ -80,12 +80,14 @@ export { legacyDb };
 // VaultRescueDB — the separate snapshot jar used by the legacy builds.
 // ---------------------------------------------------------------------------
 
+/** Open a fresh Dexie handle on the VaultRescueDB snapshot jar (a single backup table keyed by id). */
 function openRescueDb(): Dexie {
   const rescueDB = new Dexie('VaultRescueDB');
   rescueDB.version(1).stores({ backup: 'id' });
   return rescueDB;
 }
 
+/** Write (or replace) a rescue snapshot entry in VaultRescueDB. */
 export async function legacyRescuePut(entry: RescueEntry): Promise<void> {
   const rescueDB = openRescueDb();
   await rescueDB.table('backup').put({
@@ -95,6 +97,7 @@ export async function legacyRescuePut(entry: RescueEntry): Promise<void> {
   });
 }
 
+/** Read a rescue snapshot entry from VaultRescueDB by id; returns undefined when the entry or its data is missing. */
 export async function legacyRescueGet(id: string): Promise<RescueEntry | undefined> {
   const rescueDB = openRescueDb();
   const row = await rescueDB.table('backup').get(id);

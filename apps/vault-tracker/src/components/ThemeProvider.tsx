@@ -23,6 +23,7 @@ const initialState: ThemeProviderState = {
 
 const ThemeProviderContext = createContext<ThemeProviderState>(initialState);
 
+/** Theme context provider: holds the current theme (system, light, black, blue or sepia), persists the choice in local storage under the storage key, and applies the matching theme class to the document root. */
 export function ThemeProvider({
   children,
   defaultTheme = 'system',

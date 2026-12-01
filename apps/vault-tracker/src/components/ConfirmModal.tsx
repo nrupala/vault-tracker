@@ -14,6 +14,7 @@ interface ConfirmModalProps {
   onCancel: () => void;
 }
 
+/** Confirmation dialog: renders the title and message with confirm and cancel actions while open; the destructive variant styles the confirm action as dangerous, and a backdrop click cancels. */
 export function ConfirmModal({
   isOpen,
   title,

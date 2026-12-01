@@ -41,6 +41,7 @@ export type { StorageStatus };
 let initPromise: Promise<void> | null = null;
 let initDone = false;
 
+/** Backend resolver for the facade: the active backend directly once init has finished (or not yet started); otherwise a promise that resolves to it when init completes. */
 const resolveBackend: BackendResolver = () => {
   if (initDone || !initPromise) return getActiveBackend();
   return initPromise.then(() => getActiveBackend());
@@ -49,6 +50,7 @@ const resolveBackend: BackendResolver = () => {
 /** The Dexie-shaped storage facade consumed by the hooks. */
 export const db = createFacade(resolveBackend);
 
+/** Initialise storage once: open SQLite, migrate any legacy Dexie data, verify the copy, and only then switch the binding to SQLite; on any failure stay on the legacy store and surface the fallback status. Later calls return the same promise. */
 export function initStorage(): Promise<void> {
   if (initPromise) return initPromise;
   initPromise = (async () => {

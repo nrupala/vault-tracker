@@ -29,10 +29,10 @@ Vault Tracker is pre-configured with Capacitor.
 
 1. **Install**: `npm install`
 2. **Start Dev Server**: `npm run dev`
-3. **Tests**: `npm test` or `npm run test:ui` for graphical test feedback.
+3. **Tests**: `npm test`.
 
 ## 💾 Backup & Data Safety
 
-Since data is stored in the browser's **IndexedDB**, it is linked to the specific browser application. (Storage standard decided 2026-10-18: the family is migrating to SQLite + SQLCipher; this IndexedDB guidance applies until the migration lands — see the storage-standard note in the README.)
+Since v1.2.0 data is stored in SQLite (SQLCipher-encrypted file on Android; jeep-sqlite on web), with the legacy browser IndexedDB store kept as the migration source and fallback for this release - see the storage-standard note in the README.
 - **Warning**: Clearing site data or "factory resetting" your browser will delete the vault.
-- **Recommendation**: Use the **Export** feature in the Settings sidebar to periodically save encrypted backups (JSON/CSV) to an external drive.
+- **Recommendation**: Use the **Export** feature in the Settings sidebar to save a copy to an external drive - note that Export writes **plaintext** JSON/CSV/TXT, so treat exported files as sensitive. For an encrypted backup, use the password-protected .vtbackup backup instead.
