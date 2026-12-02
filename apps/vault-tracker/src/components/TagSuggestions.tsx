@@ -8,6 +8,7 @@ interface TagSuggestionsProps {
   onClose: () => void;
 }
 
+/** Tag suggestion dropdown: filters the known tags by the current query (case-insensitive, at most five) and reports a chosen tag through onSelect; renders nothing when no tag matches. */
 export function TagSuggestions({ query, allTags, onSelect, onClose }: TagSuggestionsProps) {
   const filtered = allTags.filter(t => t.toLowerCase().includes(query.toLowerCase())).slice(0, 5);
 

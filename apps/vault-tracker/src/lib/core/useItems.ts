@@ -22,6 +22,7 @@ export interface DecryptedItem<T = any> {
   payload: T; // The actual structured content depending on `type`
 }
 
+/** React hook for one vault's items: loads and decrypts them (skipping any item that fails to decrypt), and provides create, update, delete, import and export operations, enforcing the free-plan per-module cap on create. */
 export function useItems(activeVaultId: string | undefined, key: CryptoKey | null) {
   const [items, setItems] = useState<DecryptedItem[]>([]);
   const [isLoading, setIsLoading] = useState(false);

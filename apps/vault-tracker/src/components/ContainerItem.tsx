@@ -21,6 +21,7 @@ interface ContainerItemProps {
   onDelete: (id: string) => Promise<void>;
 }
 
+/** Shared item card wrapper: renders an item's children with an actions menu (edit, copy, share, delete), inline editing of title, content, priority and attachments, and copy-to-clipboard feedback. */
 export function ContainerItem({ item, children, onUpdate, onDelete }: ContainerItemProps) {
   const [showMenu, setShowMenu] = useState(false);
   const [isEditing, setIsEditing] = useState(false);

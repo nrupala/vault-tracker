@@ -18,6 +18,7 @@ import { ConfirmModal } from './components/ConfirmModal';
 import { RecoveryKeyModal } from './components/RecoveryKeyModal';
 import { UpgradePrompt } from './components/UpgradePrompt';
 
+/** Vault manager screen: lists vaults and drives the unlock, create, delete and recovery-key flows, including password entry, an optional biometrics opt-in and the delete confirmation; calls onUnlock once a vault is open. */
 function VaultManager({ onUnlock }: { onUnlock: () => void }) {
   const { vaults, loadVaults, createVault, unlockVault, deleteVault, recoverWithKey } = useVault();
   const [mode, setMode] = useState<'unlock' | 'create' | 'delete' | 'recover'>('unlock');

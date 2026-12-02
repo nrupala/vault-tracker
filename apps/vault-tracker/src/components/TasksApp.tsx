@@ -14,6 +14,7 @@ interface TaskPayload {
   dueDate?: number;
 }
 
+/** Tasks screen for a vault: lists tasks with completion, priority, due date and tags, creates tasks with attachments, requests notification permission on mount, and handles export events. */
 export function TasksApp({ vaultId, encryptionKey }: { vaultId: string, encryptionKey: CryptoKey }) {
   const { items, allTags, createItem, updateItem, deleteItem, exportData } = useItems(vaultId, encryptionKey);
   const [newTitle, setNewTitle] = useState('');

@@ -150,12 +150,14 @@ export async function generateVerificationPayload(key: CryptoKey): Promise<{
 // existing CryptoKey interface unchanged (the key it receives is now the DEK).
 // ---------------------------------------------------------------------------
 
+/** Encode bytes as base64 text. */
 function bytesToBase64(bytes: Uint8Array): string {
   let bin = '';
   for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
   return btoa(bin);
 }
 
+/** Decode base64 text into a byte array. */
 function base64ToBytes(b64: string): Uint8Array {
   const bin = atob(b64);
   const out = new Uint8Array(bin.length);
@@ -201,6 +203,7 @@ export async function unwrapDEK(
 // legibility (e.g. "K7Q2M-9F3XT-..."). Shown ONCE at vault creation/upgrade.
 const B32_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
 
+/** Encode bytes as base32 text with the recovery-key alphabet, emitting a final partial group when leftover bits remain. */
 function base32Encode(bytes: Uint8Array): string {
   let bits = 0;
   let value = 0;

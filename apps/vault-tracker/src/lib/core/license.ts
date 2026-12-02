@@ -26,6 +26,7 @@ const LICENSE_STORAGE_KEY = 'vt_license_token';
 export class LicenseLimitError extends Error {
   readonly moduleType: ModuleType;
   readonly limit: number;
+  /** Create the error for a module that hit its free-plan cap; the message names the limit and the upgrade path. */
   constructor(moduleType: ModuleType, limit: number) {
     super(
       `Free plan limit reached: ${limit} ${moduleType}s in this module. ` +
@@ -54,6 +55,7 @@ export function getEntitlement(): Entitlement {
   }
 }
 
+/** True when the current entitlement is pro. */
 export function isPro(): boolean {
   return getEntitlement() === 'pro';
 }

@@ -25,10 +25,12 @@ import type { EncryptedItem, RescueEntry, TableName, Vault, VaultSettings } from
 // Fixtures
 // ---------------------------------------------------------------------------
 
+/** Build a Uint8Array fixture from the given byte values. */
 function bytes(...values: number[]): Uint8Array {
   return new Uint8Array(values);
 }
 
+/** Build an ArrayBuffer fixture from the given byte values. */
 function buf(...values: number[]): ArrayBuffer {
   return new Uint8Array(values).buffer;
 }

@@ -26,6 +26,7 @@ import { fileURLToPath } from 'url';
 
 const appRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 let failures = 0;
+/** Record a gate failure: count it and print the message as an error line. */
 const fail = (msg) => {
   failures += 1;
   console.error(`VERSION GATE FAIL: ${msg}`);
@@ -46,6 +47,7 @@ if (!gradleMatch) {
 
 // --- Leg 2: no version literals in src/ code --------------------------------
 const versionLiteral = /\bv?\d+\.\d+\.\d+\b/;
+/** Scan a directory tree recursively; for each TypeScript file, report any non-comment line carrying a version literal. */
 function scanDir(dir) {
   for (const entry of readdirSync(dir)) {
     const full = join(dir, entry);
@@ -76,6 +78,7 @@ if (assetsIdx !== -1) {
     fail('--assets requires a directory argument');
   } else {
     let found = false;
+    /** Walk the built-assets tree recursively, flagging when any JavaScript file contains the package version text. */
     const walk = (dir) => {
       for (const entry of readdirSync(dir)) {
         const full = join(dir, entry);

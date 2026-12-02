@@ -14,6 +14,7 @@ interface HabitPayload {
   checkedInDays?: number[]; // Added for calendar history
 }
 
+/** Habits screen for a vault: lists habits with their values and check-in state, creates habits with priority and attachments, and handles edits, deletes and export events. */
 export function HabitsApp({ vaultId, encryptionKey }: { vaultId: string, encryptionKey: CryptoKey }) {
   const { items, createItem, updateItem, deleteItem, exportData } = useItems(vaultId, encryptionKey);
 

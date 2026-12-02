@@ -30,6 +30,7 @@ interface AppShellProps {
   onTabChange: (tab: ActiveTab) => void;
 }
 
+/** App shell layout: sidebar navigation across the notes, tasks, habits, analytics, calendar, ledger and about tabs, theme switching, vault locking, and file import (JSON, text, iCalendar, CSV) into the active vault. */
 export function AppShell({ children, activeTab, onTabChange }: AppShellProps) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const { theme, setTheme } = useTheme();

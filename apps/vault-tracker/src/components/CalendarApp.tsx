@@ -15,6 +15,7 @@ interface QuickCreateState {
   title: string;
 }
 
+/** Calendar screen: month, week, work-week and day views placing tasks by due date and habits by check-in days, with quick creation of notes, tasks and habits on a chosen date. */
 export function CalendarApp({ vaultId, encryptionKey }: { vaultId: string, encryptionKey: CryptoKey }) {
   const { items, createItem } = useItems(vaultId, encryptionKey);
   const [currentDate, setCurrentDate] = useState(new Date());

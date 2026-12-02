@@ -117,6 +117,7 @@ async function migrateVaultToDEK(
   return { migratedVault, dekKey, recoveryKey };
 }
 
+/** Vault context provider (app copy): holds the vault list, the active vault and its key, and the create, unlock, lock, delete and recovery flows the screens consume through useVault. */
 export function VaultProvider({ children }: { children: ReactNode }) {
   const [activeVault, setActiveVault] = useState<Vault | null>(null);
   const [encryptionKey, setEncryptionKey] = useState<CryptoKey | null>(null);

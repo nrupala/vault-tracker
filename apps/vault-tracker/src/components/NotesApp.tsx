@@ -15,6 +15,7 @@ interface NotePayload {
   content: string;
 }
 
+/** Notes screen for a vault: lists notes, creates and edits notes with Markdown preview, tags with suggestions, voice dictation when the Web Speech API is available, and attachments. */
 export function NotesApp({ vaultId, encryptionKey }: { vaultId: string, encryptionKey: CryptoKey }) {
   const { items, allTags, createItem, updateItem, deleteItem, exportData } = useItems(vaultId, encryptionKey);
   const [isCreating, setIsCreating] = useState(false);

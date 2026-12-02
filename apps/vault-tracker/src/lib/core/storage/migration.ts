@@ -24,6 +24,7 @@ export interface MigrationReport {
   targetCounts: StoreCounts;
 }
 
+/** True when two count sets agree on vaults, items and settings. */
 function countsEqual(a: StoreCounts, b: StoreCounts): boolean {
   return a.vaults === b.vaults && a.items === b.items && a.settings === b.settings;
 }
