@@ -9,7 +9,7 @@
     "@capacitor/core": "^8.2.0",
     "dexie": "^4.3.0",
     "jeep-sqlite": "2.8.0",
-    "uuid": "^13.0.0"
+    "uuid": "^14.0.0"
   },
   "peerDependencies": {
     "react": ">=18.0.0"
